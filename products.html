@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -6,392 +6,1412 @@
     <title>Products - Xinweida</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+      /* Products page specific */
+      .products-layout {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 0;
+        min-height: 80vh;
+      }
+      .products-sidebar {
+        background: #f9f9fa;
+        border-right: 1px solid #e9ecef;
+        padding: 32px 0;
+        position: sticky;
+        top: 72px;
+        height: calc(100vh - 72px);
+        overflow-y: auto;
+      }
+      .products-sidebar h3 {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: #6c757d;
+        padding: 0 20px 12px;
+        border-bottom: 1px solid #e9ecef;
+        margin-bottom: 8px;
+      }
+      .products-sidebar ul { list-style: none; }
+      .sidebar-link {
+        display: block;
+        padding: 10px 20px;
+        font-size: 13px;
+        color: #495057;
+        font-weight: 500;
+        transition: all 0.2s;
+        border-left: 3px solid transparent;
+      }
+      .sidebar-link:hover,
+      .sidebar-link.active {
+        color: #004899;
+        background: rgba(0,72,153,0.06);
+        border-left-color: #004899;
+      }
+      .products-main { padding: 0; }
+
+      /* Category section */
+      .cat-section {
+        padding: 56px 0;
+        border-bottom: 1px solid #e9ecef;
+      }
+      .cat-section:last-child { border-bottom: none; }
+      .cat-header { margin-bottom: 28px; }
+      .cat-title {
+        font-size: 26px;
+        font-weight: 800;
+        color: #004899;
+        margin-bottom: 14px;
+        position: relative;
+        padding-bottom: 14px;
+      }
+      .cat-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0;
+        width: 40px; height: 3px;
+        background: #004899;
+      }
+      .subcat-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .subcat-badge {
+        padding: 4px 12px;
+        background: rgba(0,72,153,0.07);
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #004899;
+      }
+
+      /* Product grid */
+      .prod-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+      }
+      .prod-card {
+        background: white;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: all 0.25s;
+        cursor: pointer;
+      }
+      .prod-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        border-color: #004899;
+      }
+      .prod-img {
+        height: 140px;
+        background: #f9f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .prod-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 8px;
+        transition: transform 0.3s;
+      }
+      .prod-card:hover .prod-img img { transform: scale(1.05); }
+      .prod-info { padding: 10px 12px 12px; }
+      .prod-name {
+        font-size: 12px;
+        color: #495057;
+        font-weight: 500;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      /* Mobile */
+      @media (max-width: 1024px) {
+        .prod-grid { grid-template-columns: repeat(4, 1fr); }
+      }
+      @media (max-width: 768px) {
+        .products-layout { grid-template-columns: 1fr; }
+        .products-sidebar { position: static; height: auto; }
+        .prod-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 480px) {
+        .prod-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+    </style>
 </head>
 <body>
 
 <!-- HEADER -->
 <header class="site-header">
-    <div class="header-inner container">
-        <a href="index.html" class="logo">
-            <span class="logo-text">Xinweida</span>
-        </a>
-        <nav class="main-nav">
-            <ul class="nav-list">
-                <li><a href="about.html">About Us</a></li>
-                <li class="has-dropdown">
-                    <a href="products.html" class="active">Products <i class="fa fa-chevron-down"></i></a>
-                    <div class="mega-menu">
-                        <div class="mega-menu-inner container">
-                            <div class="mega-col"><h4>Bakery Equipment</h4><ul><li><a href="#">Dough Processing Machines</a></li><li><a href="#">Mixers</a></li><li><a href="#">Pastry Molds</a></li></ul></div>
-                            <div class="mega-col"><h4>Cafe &amp; Bar Equipment</h4><ul><li><a href="#">Barista Equipment</a></li><li><a href="#">Beverage Machines</a></li><li><a href="#">Coolers</a></li></ul></div>
-                            <div class="mega-col"><h4>Coffee Machines</h4><ul><li><a href="#">Nuova Simonelli</a></li><li><a href="#">WMF</a></li></ul><h4 style="margin-top:16px">Cold Units</h4><ul><li><a href="#">Display Cabinets</a></li><li><a href="#">Ice Machines</a></li></ul></div>
-                            <div class="mega-col"><h4>Cleaning Equipment</h4><ul><li><a href="#">Cleaning Chemicals</a></li><li><a href="#">Garbage Bins</a></li></ul></div>
-                            <div class="mega-col"><h4>Main Kitchen Equipments</h4><ul><li><a href="#">Fryers</a></li><li><a href="#">Stoves</a></li><li><a href="#">Bain Marie</a></li></ul></div>
-                            <div class="mega-col"><h4>Ovens</h4><ul><li><a href="#">Combi Ovens</a></li><li><a href="#">Pizza Ovens</a></li><li><a href="#">Rational Ovens</a></li></ul></div>
-                            <div class="mega-col"><h4>Preparation Machines</h4><ul><li><a href="#">Mixers</a></li><li><a href="#">Vegetable Preparation</a></li></ul></div>
-                        </div>
-                    </div>
-                </li>
-                <li><a href="catalogue.html">E-Catalogue</a></li>
-                
-                <li><a href="contact.html">Contact</a></li>
-                <li class="lang-switch"><a href="#">中文</a></li>
-            </ul>
-        </nav>
-        <div class="header-search">
-            <form action="#" method="get">
-                <input type="text" placeholder="SEARCH" name="q">
-                <button type="submit"><i class="fa fa-search"></i></button>
-            </form>
-        </div>
-        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fa fa-bars"></i></button>
+  <div class="header-inner container">
+    <a href="index.html" class="logo"><span class="logo-text">Xinweida</span></a>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+        <li><a href="products.html" class="active" data-i18n="nav_products">Products</a></li>
+        <li><a href="catalogue.html" data-i18n="nav_catalogue">E-Catalogue</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-search">
+      <form action="#" method="get">
+        <input type="text" placeholder="SEARCH" id="productSearch">
+        <button type="submit"><i class="fa fa-search"></i></button>
+      </form>
     </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fa fa-bars"></i></button>
+  </div>
 </header>
 
 <!-- BREADCRUMB -->
 <div class="breadcrumb">
-    <div class="container">
-        <ul class="breadcrumb-list">
-            <li><a href="index.html">Home</a></li>
-            <li class="sep">/</li>
-            <li>Products</li>
-        </ul>
-    </div>
+  <div class="container">
+    <ul class="breadcrumb-list">
+      <li><a href="index.html" data-i18n="bc_home">Home</a></li>
+      <li class="sep">/</li>
+      <li data-i18n="bc_products">Products</li>
+    </ul>
+  </div>
 </div>
 
 <!-- PAGE HERO -->
 <section class="page-hero">
-    <div class="container">
-        <h1><span data-i18n="products_hero_h">Products</span></h1>
-        <p data-i18n="products_hero_p">Complete commercial kitchen solutions for professionals worldwide</p>
-    </div>
+  <div class="container">
+    <h1 data-i18n="products_hero_h">Products</h1>
+    <p data-i18n="products_hero_p">Complete commercial kitchen solutions for professionals worldwide</p>
+  </div>
 </section>
 
-<!-- PRODUCTS CONTENT -->
-<section class="products-content">
-    <div class="container">
-        <div class="products-grid">
+<!-- PRODUCTS LAYOUT -->
+<div class="products-layout">
 
-            <!-- 1. Bakery Equipment -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-bread-slice product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Bakery Equipment</h3>
-                    <ul>
-                        <li>Dough Processing Machines</li>
-                        <li>Dough Kneading Machines</li>
-                        <li>Dough Sheeters</li>
-                        <li>Mixers</li>
-                        <li>Pastry Molds</li>
-                        <li>Cake Molds</li>
-                        <li>Trolleys &amp; Service Trolleys</li>
-                    </ul>
-                </div>
-            </div>
+  <!-- SIDEBAR -->
+  <aside class="products-sidebar">
+    <h3>Categories</h3>
+    <ul>
+        <li><a href="#cat-0" class="sidebar-link">Bakery Equipment</a></li>
+        <li><a href="#cat-1" class="sidebar-link">Cafe & Bar Equipment</a></li>
+        <li><a href="#cat-2" class="sidebar-link">Coffee Machines</a></li>
+        <li><a href="#cat-3" class="sidebar-link">Cold Units</a></li>
+        <li><a href="#cat-4" class="sidebar-link">Cleaning Equipment</a></li>
+        <li><a href="#cat-5" class="sidebar-link">Dishwasher Equipment</a></li>
+        <li><a href="#cat-6" class="sidebar-link">Main Kitchen Equipments</a></li>
+        <li><a href="#cat-7" class="sidebar-link">Ovens</a></li>
+        <li><a href="#cat-8" class="sidebar-link">Preparation Machines</a></li>
+        <li><a href="#cat-9" class="sidebar-link">Modular Kitchens</a></li>
+        <li><a href="#cat-10" class="sidebar-link">Open Buffet & Service Units</a></li>
+        <li><a href="#cat-11" class="sidebar-link">Neutral Units</a></li>
+    </ul>
+  </aside>
 
-            <!-- 2. Cafe & Bar Equipment -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-coffee product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Cafe &amp; Bar Equipment</h3>
-                    <ul>
-                        <li>Barista Equipment &amp; Milk Bowls</li>
-                        <li>Beverage Machines</li>
-                        <li>Coolers &amp; Slush Machines</li>
-                        <li>Cocktail Mixers &amp; Jiggers</li>
-                        <li>Blenders (Hamilton Beach)</li>
-                        <li>Cold Drink Service Equipment</li>
-                        <li>Filter Coffee Machines</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 3. Cleaning Equipment -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-spray-can product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Cleaning Equipment</h3>
-                    <ul>
-                        <li>Cleaning Chemicals</li>
-                        <li>Cleaning Equipments</li>
-                        <li>Garbage Bins (Plastic)</li>
-                        <li>Stainless Steel Dustbins</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 4. Coffee Machines -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-mug-hot product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Coffee Machines</h3>
-                    <ul>
-                        <li>Nuova Simonelli – Aurelia Wave</li>
-                        <li>Xinweida</li>
-                        <li>WMF – 1100 S / 1300 S / 1500 S+ / 5000 S+</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 5. Cold Units -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-snowflake product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Cold Units</h3>
-                    <ul>
-                        <li>Cold Rooms &amp; Accessories</li>
-                        <li>Display Cabinets (Bar Type, Beverage, Cake, Wine)</li>
-                        <li>Ice Cream Machines</li>
-                        <li>Ice Machines (Xinweida, Simag, Scotsman)</li>
-                        <li>Refrigerators &amp; Salad Bars</li>
-                        <li>Water Dispensers</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 6. Countertop Kitchen Equipment -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-utensils product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Countertop Kitchen Equipment</h3>
-                    <ul>
-                        <li>Desktop Equipment</li>
-                        <li>Ashtrays</li>
-                        <li>Pizza Ovens</li>
-                        <li>F&amp;B Equipment</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 7. Desktop & Presentation -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-plate-wheat product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Desktop &amp; Presentation Equipment</h3>
-                    <ul>
-                        <li>Plates &amp; Sauce Bowls</li>
-                        <li>Ice Buckets</li>
-                        <li>Heater Equipment &amp; Lamps</li>
-                        <li>Open Buffet Service Units</li>
-                        <li>Chafing Dish</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 8. Dishwasher Equipment -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-sink product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Dishwasher Equipment</h3>
-                    <ul>
-                        <li>Boiler Washer Type</li>
-                        <li>Conveyor Type</li>
-                        <li>Flight Type</li>
-                        <li>Guillotine Type (Hobart)</li>
-                        <li>Undercounters</li>
-                        <li>Dishwashing Baskets &amp; Countertops</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 9. Main Kitchen Equipments -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-fire-burner product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Main Kitchen Equipments</h3>
-                    <ul>
-                        <li>Bain Marie &amp; Electric Soup Rack</li>
-                        <li>Banquet Trolleys (Cold / Hot / Neutral)</li>
-                        <li>Doner Grill Machine (Electric &amp; Gas)</li>
-                        <li>Fryers &amp; Salamanders</li>
-                        <li>Stoves &amp; Toasters</li>
-                        <li>Vegetable Cutting Machines</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 10. Modular Kitchens -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-kitchen-set product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Modular Kitchens</h3>
-                    <ul>
-                        <li>600 Serie – Fryers, Grills, Bainmari</li>
-                        <li>700 Serie – Boiling Pots, Tipping Pans</li>
-                        <li>900 Serie – Full Range</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 11. Neutral Units -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-table product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Neutral Units</h3>
-                    <ul>
-                        <li>Display Cabinets</li>
-                        <li>Cake Display Cabinet</li>
-                        <li>Milk Cabinet</li>
-                        <li>Floor Grids (Edge / Middle Siphon)</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 12. Open Buffet & Service Units -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-concierge-bell product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Open Buffet &amp; Service Units</h3>
-                    <ul>
-                        <li>Built-in Pool and Surfaces</li>
-                        <li>Self-Service Display Cabinets</li>
-                        <li>Hot Service Counter</li>
-                        <li>Neutral Service Counter</li>
-                        <li>Room Service &amp; Service Trolleys</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 13. Other Kitchen Equipments -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-toolbox product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Other Kitchen Equipments</h3>
-                    <ul>
-                        <li>Pans &amp; Pots</li>
-                        <li>Food Storage Solutions &amp; Gastronomy Tubs</li>
-                        <li>Hand Tools (Spatulas, Tongs, Whisks)</li>
-                        <li>Polyethylene Sheets &amp; Trays</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 14. Ovens -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-temperature-high product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Ovens</h3>
-                    <ul>
-                        <li>Combi Ovens (Electric &amp; Gas)</li>
-                        <li>Convection Ovens</li>
-                        <li>Pizza Ovens (Electric &amp; Imported)</li>
-                        <li>Rational Ovens &amp; Unox Ovens</li>
-                        <li>Patisserie Ovens (Single &amp; Three Phase)</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- 15. Preparation Machines -->
-            <div class="product-cat-card">
-                <div class="product-cat-img">
-                    <i class="fa fa-blender product-cat-icon"></i>
-                </div>
-                <div class="product-cat-info">
-                    <h3>Preparation Machines</h3>
-                    <ul>
-                        <li>Dough Kneading &amp; Dividing Machines</li>
-                        <li>Fruit Squeezing (Santos)</li>
-                        <li>Meat Processing &amp; Food Slicing</li>
-                        <li>Mixers (Gearbox &amp; Planetary)</li>
-                        <li>Vegetable Preparation &amp; Washing Machines</li>
-                        <li>Robot Coupe Products</li>
-                    </ul>
-                </div>
-            </div>
-
+  <!-- MAIN CONTENT -->
+  <main class="products-main">
+    
+    <section class="cat-section" id="cat-0">
+      <div class="container">
+        <div class="cat-header">
+          <h2 class="cat-title">Bakery Equipment</h2>
+          <div class="subcat-badges"><span class="subcat-badge">Dough Processing Machines</span><span class="subcat-badge">Pastry Molds</span><span class="subcat-badge">Trolleys</span></div>
         </div>
-    </div>
-</section>
+        <div class="prod-grid">
+          
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8610.00004.04.jpg" alt="Bread Mould" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Bread Mould</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8610.00004.02.jpg" alt="Cake Mould" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cake Mould</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8820.UHM10.MN.jpg" alt="DOUGH KNEADING MACHINE 10 KG FLOUR CAPACITY 220 V" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">DOUGH KNEADING MACHINE 10 KG FLOUR CAPACITY 220 V</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8820.UHM10.TR.jpg" alt="DOUGH KNEADING MACHINE 10 KG FLOUR CAPACITY 380 V" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">DOUGH KNEADING MACHINE 10 KG FLOUR CAPACITY 380 V</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8820.UH100.MN.jpg" alt="DOUGH KNEADING MACHINE 100 KG FLOUR CAPACITY 220 V" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">DOUGH KNEADING MACHINE 100 KG FLOUR CAPACITY 220 V</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8820.UH100.TR.jpg" alt="DOUGH KNEADING MACHINE 100 KG FLOUR CAPACITY 380 V" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">DOUGH KNEADING MACHINE 100 KG FLOUR CAPACITY 380 V</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8820.UHM15.MN.jpg" alt="DOUGH KNEADING MACHINE 15 KG FLOUR CAPACITY 220 V" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">DOUGH KNEADING MACHINE 15 KG FLOUR CAPACITY 220 V</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8820.UHM15.TR.jpg" alt="DOUGH KNEADING MACHINE 15 KG FLOUR CAPACITY 380 V" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">DOUGH KNEADING MACHINE 15 KG FLOUR CAPACITY 380 V</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8820.UHM25.MN.jpg" alt="DOUGH KNEADING MACHINE 25 KG FLOUR CAPACITY 220 V" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">DOUGH KNEADING MACHINE 25 KG FLOUR CAPACITY 220 V</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8820.UHM25.TR.jpg" alt="DOUGH KNEADING MACHINE 25 KG FLOUR CAPACITY 380 V" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">DOUGH KNEADING MACHINE 25 KG FLOUR CAPACITY 380 V</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat-section" id="cat-1">
+      <div class="container">
+        <div class="cat-header">
+          <h2 class="cat-title">Cafe & Bar Equipment</h2>
+          <div class="subcat-badges"><span class="subcat-badge">Barista Equipment</span><span class="subcat-badge">Beverage Machines</span><span class="subcat-badge">Beverage Preparation and Service Equipment</span><span class="subcat-badge">Blenders</span><span class="subcat-badge">Cold Drink Service Equipment</span><span class="subcat-badge">Filter Coffee Machines</span><span class="subcat-badge">Fruit Squeezing Machines</span><span class="subcat-badge">Ice Serving Utensils</span><span class="subcat-badge">Service Equipment</span></div>
+        </div>
+        <div class="prod-grid">
+          
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8477.00M40.00.jpg" alt="Beverage Cooler" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Beverage Cooler</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8477.KAM22.00.jpg" alt="Beverage Cooler" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Beverage Cooler</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8477.KAM40.00.jpg" alt="Beverage Cooler" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Beverage Cooler</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8477.00M22.00.jpg" alt="Beverage Cooler" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Beverage Cooler</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9563.HBB25.00.jpg" alt="Blender" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Blender</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9563.HBB25.S0.jpg" alt="Blender" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Blender</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9563.HBB90.80.jpg" alt="Blender" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Blender</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9563.HBH45.00.jpg" alt="Blender" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Blender</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9563.HMD20.00.jpg" alt="Blender" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Blender</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8477.0000A.01.jpg" alt="Cold Beverage Dispenser Single" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cold Beverage Dispenser Single</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat-section" id="cat-2">
+      <div class="container">
+        <div class="cat-header">
+          <h2 class="cat-title">Coffee Machines</h2>
+          <div class="subcat-badges"><span class="subcat-badge">Nuova Simonelli</span><span class="subcat-badge">Oztiryakiler</span><span class="subcat-badge">WMF</span></div>
+        </div>
+        <div class="prod-grid">
+          
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9580.1100S.00.jpg" alt="Coffee Machine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Coffee Machine</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9580.1300S.00.jpg" alt="Coffee Machine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Coffee Machine</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9580.1300S.BM.jpg" alt="Coffee Machine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Coffee Machine</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9580.1500S.PLUS.jpg" alt="Coffee Machine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Coffee Machine</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9580.AUREL.GR2B.jpg" alt="Espresso coffee machine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Espresso coffee machine</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9580.AUREL.GR2S.jpg" alt="espresso machine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">espresso machine</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9580.AUREL.GR3B.jpg" alt="Espresso machine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Espresso machine</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9580.AUREL.GR3S.jpg" alt="Espresso machine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Espresso machine</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9580.5000S.00.jpg" alt="Full Automatic Coffee Machine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Full Automatic Coffee Machine</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9580.K95L0.00.jpg" alt="Öztiryakiler Fully Automatic Coffee Machine 1 Kg Capacity 100 Cups/Day, Fixed" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Öztiryakiler Fully Automatic Coffee Machine 1 Kg Capacity 100 Cups/Day, Fixed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat-section" id="cat-3">
+      <div class="container">
+        <div class="cat-header">
+          <h2 class="cat-title">Cold Units</h2>
+          <div class="subcat-badges"><span class="subcat-badge">Cold Rooms</span><span class="subcat-badge">Display Cabinets</span><span class="subcat-badge">Ice Cream Machines</span><span class="subcat-badge">Ice Machines</span><span class="subcat-badge">Refrigerators</span><span class="subcat-badge">Water Dispensers</span></div>
+        </div>
+        <div class="prod-grid">
+          
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/72P3.95GGV.00.jpg" alt="BAKER GA 950 L DR RETARDER PROVER" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">BAKER GA 950 L DR RETARDER PROVER</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/74P3.40MMV.00.jpg" alt="BAKER M 550 REFRIGERATOR" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">BAKER M 550 REFRIGERATOR</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/74P3.60MTW.R0.jpg" alt="BAKER M 625 DR REFRIGERATOR" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">BAKER M 625 DR REFRIGERATOR</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7919.CR1515.00.jpg" alt="Cold Rooms" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cold Rooms</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7919.CR2015.00.jpg" alt="Cold Rooms" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cold Rooms</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7919.CR2520.00.jpg" alt="Cold Rooms" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cold Rooms</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7919.CR2525.00.jpg" alt="Cold Rooms" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cold Rooms</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7919.CR3020.00.jpg" alt="Cold Rooms" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cold Rooms</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7919.CR3025.00.jpg" alt="Cold Rooms" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cold Rooms</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7919.CR3030.00.jpg" alt="Cold Rooms" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cold Rooms</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat-section" id="cat-4">
+      <div class="container">
+        <div class="cat-header">
+          <h2 class="cat-title">Cleaning Equipment</h2>
+          <div class="subcat-badges"><span class="subcat-badge">Cleaning Chemicals</span><span class="subcat-badge">Cleaning Equipments</span><span class="subcat-badge">Garbage Bins</span></div>
+        </div>
+        <div class="prod-grid">
+          
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8893.00240.00.jpg" alt="Dust Cart" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Dust Cart</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8893.00770.00.jpg" alt="Dust Cart" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Dust Cart</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8893.00405.00.jpg" alt="Garbage Container With Pedal" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Garbage Container With Pedal</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8893.00413.00.jpg" alt="Garbage Container With Pedal" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Garbage Container With Pedal</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8893.00416.00.jpg" alt="Garbage Container With Pedal" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Garbage Container With Pedal</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8893.04050.00.jpg" alt="Garbage Container With Pedal" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Garbage Container With Pedal</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8893.04070.00.jpg" alt="Garbage Container With Pedal" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Garbage Container With Pedal</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8893.04090.00.jpg" alt="Garbage Container With Pedal" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Garbage Container With Pedal</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8760.0CCGT.15.jpg" alt="RETRACTABLE HOSE REEL WITH SPRAY GUN - 15 MT" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">RETRACTABLE HOSE REEL WITH SPRAY GUN - 15 MT</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8899.10000.02.jpg" alt="Steel Apron" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Steel Apron</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat-section" id="cat-5">
+      <div class="container">
+        <div class="cat-header">
+          <h2 class="cat-title">Dishwasher Equipment</h2>
+          <div class="subcat-badges"><span class="subcat-badge">Accessory</span><span class="subcat-badge">Dishwasher Machines</span><span class="subcat-badge">Dishwashing Baskets</span><span class="subcat-badge">Scullery Counters</span><span class="subcat-badge">Showering Units</span></div>
+        </div>
+        <div class="prod-grid">
+          
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8654.40608.00.jpg" alt="Aluminium Tray" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Aluminium Tray</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8654.47574.00.jpg" alt="Aluminium Tray" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Aluminium Tray</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8654.50705.00.jpg" alt="Aluminium Tray" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Aluminium Tray</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8654.50708.00.jpg" alt="Aluminium Tray" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Aluminium Tray</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9710.00CSA.00.jpg" alt="Automatic Rack-Type Dishwasher and Dryer" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Automatic Rack-Type Dishwasher and Dryer</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9710.0CNAL.00.jpg" alt="Automatic Rack-Type Dishwasher and Dryer" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Automatic Rack-Type Dishwasher and Dryer</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9710.0CNAS.00.jpg" alt="Automatic Rack-Type Dishwasher and Dryer" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Automatic Rack-Type Dishwasher and Dryer</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9710.0CSAE.00.jpg" alt="Automatic Rack-Type Dishwasher and Dryer" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Automatic Rack-Type Dishwasher and Dryer</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8740.00008.00.jpg" alt="Base Rack With Compartments" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Base Rack With Compartments</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8740.0BB09.00.jpg" alt="Base Rack With Compartments" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Base Rack With Compartments</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat-section" id="cat-6">
+      <div class="container">
+        <div class="cat-header">
+          <h2 class="cat-title">Main Kitchen Equipments</h2>
+          <div class="subcat-badges"><span class="subcat-badge">Bain Marie</span><span class="subcat-badge">Banquet Trolley</span><span class="subcat-badge">Doner Grill Machine</span><span class="subcat-badge">Fryers</span><span class="subcat-badge">Libra Scales</span><span class="subcat-badge">Meat Processing Machinery</span><span class="subcat-badge">Other Equipments</span><span class="subcat-badge">Stoves</span><span class="subcat-badge">Toasters</span><span class="subcat-badge">Vegetable Preparation Machines</span></div>
+        </div>
+        <div class="prod-grid">
+          
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7854.13785.10.jpg" alt="Bain-Marie Trolley 3 Gn 1/1 Capacity" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Bain-Marie Trolley 3 Gn 1/1 Capacity</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7868.52108.10.jpg" alt="Banquet Trolley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Banquet Trolley</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7868.52108.11.jpg" alt="Banquet Trolley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Banquet Trolley</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7868.52144.10.jpg" alt="Banquet Trolley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Banquet Trolley</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7868.52144.11.jpg" alt="Banquet Trolley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Banquet Trolley</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7868.52180.10.jpg" alt="Banquet Trolley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Banquet Trolley</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7868.52180.11.jpg" alt="Banquet Trolley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Banquet Trolley</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7868.77108.10.jpg" alt="Banquet Trolley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Banquet Trolley</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7868.77108.12.jpg" alt="Banquet Trolley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Banquet Trolley</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7868.77144.10.jpg" alt="Banquet Trolley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Banquet Trolley</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat-section" id="cat-7">
+      <div class="container">
+        <div class="cat-header">
+          <h2 class="cat-title">Ovens</h2>
+          <div class="subcat-badges"><span class="subcat-badge">Accessory</span><span class="subcat-badge">Coal Stove Oven</span><span class="subcat-badge">Combi Ovens</span><span class="subcat-badge">Convection Ovens</span><span class="subcat-badge">Conveyor Furnaces</span><span class="subcat-badge">Electric Pizza Ovens</span><span class="subcat-badge">Imported Ovens</span><span class="subcat-badge">Multipurpose Ovens</span><span class="subcat-badge">Patisserie Ovens</span></div>
+        </div>
+        <div class="prod-grid">
+          
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7890.KYK00.01.jpg" alt="Charcoal Oven" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Charcoal Oven</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/5RRX.60351.006.jpg" alt="Chicken Supersike" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Chicken Supersike</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/5RRX.60351.010.jpg" alt="Chicken Supersike" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Chicken Supersike</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/5RRX.60351.015.jpg" alt="Chicken Supersike" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Chicken Supersike</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/5RRX.60351.016.jpg" alt="Chicken Supersike" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Chicken Supersike</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9890.XBC10.E1.jpg" alt="Combi Oven" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Combi Oven</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9890.XBC10.EP.jpg" alt="Combi Oven" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Combi Oven</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9890.XBC10.GP.jpg" alt="Combi Oven" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Combi Oven</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9890.XBC16.E1.jpg" alt="Combi Oven" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Combi Oven</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9890.XBC16.EP.jpg" alt="Combi Oven" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Combi Oven</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat-section" id="cat-8">
+      <div class="container">
+        <div class="cat-header">
+          <h2 class="cat-title">Preparation Machines</h2>
+          <div class="subcat-badges"><span class="subcat-badge">Dough Processing Machines</span><span class="subcat-badge">Fruit Squeezing Machines</span><span class="subcat-badge">Meat Processing Machinery</span><span class="subcat-badge">Mixers</span><span class="subcat-badge">Other Preparation Machines</span><span class="subcat-badge">Robot Coupe Products</span><span class="subcat-badge">Vegetable Preparation Machines</span><span class="subcat-badge">Vegetable Processing Machines</span></div>
+        </div>
+        <div class="prod-grid">
+          
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9883.10940.00.jpg" alt="Canned Opener" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Canned Opener</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/9860.00011.00.jpg" alt="Citrus Juicers" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Citrus Juicers</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/0830.00020.02.jpg" alt="Cutter 2-Speed (20 Lt )" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cutter 2-Speed (20 Lt )</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/0830.00010.11.jpg" alt="Cutter 1-Speed (10 Lt )" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cutter 1-Speed (10 Lt )</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/0830.00010.02.jpg" alt="Cutter 2-Speed (10 Lt )" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cutter 2-Speed (10 Lt )</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/0830.00050.02.jpg" alt="Cutter 2-Speed (50 Lt )" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cutter 2-Speed (50 Lt )</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/0830.00010.00.jpg" alt="Cutter FC -Inverter Controlled (10 Lt )" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cutter FC -Inverter Controlled (10 Lt )</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/0830.00020.00.jpg" alt="Cutter FC -Inverter Controlled (20 Lt )" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cutter FC -Inverter Controlled (20 Lt )</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/0830.00030.00.jpg" alt="Cutter FC -Invertor Controlled (30 Lt )" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cutter FC -Invertor Controlled (30 Lt )</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/0830.00050.00.jpg" alt="Cutter FC -Invertor Controlled (50 Lt )" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Cutter FC -Invertor Controlled (50 Lt )</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat-section" id="cat-9">
+      <div class="container">
+        <div class="cat-header">
+          <h2 class="cat-title">Modular Kitchens</h2>
+          <div class="subcat-badges"><span class="subcat-badge">600 Serie</span><span class="subcat-badge">700 Serie</span><span class="subcat-badge">900 Serie</span></div>
+        </div>
+        <div class="prod-grid">
+          
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7854.N1.40603.11.jpg" alt="Bainmarie 7854.N1.40603.11" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Bainmarie 7854.N1.40603.11</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7854.N1.40703.11.jpg" alt="Bainmarie 7854.N1.40703.11" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Bainmarie 7854.N1.40703.11</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7854.N1.40703.13.jpg" alt="Bainmarie 7854.N1.40703.13" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Bainmarie 7854.N1.40703.13</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7854.N1.40903.11.jpg" alt="Bainmarie 7854.N1.40903.11" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Bainmarie 7854.N1.40903.11</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7854.N1.40903.13.jpg" alt="Bainmarie 7854.N1.40903.13" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Bainmarie 7854.N1.40903.13</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7854.N1.80703.11.jpg" alt="Bainmarie 7854.N1.80703.11" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Bainmarie 7854.N1.80703.11</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7854.N1.80703.13.jpg" alt="Bainmarie 7854.N1.80703.13" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Bainmarie 7854.N1.80703.13</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7854.N1.80903.11.jpg" alt="Bainmarie 7854.N1.80903.11" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Bainmarie 7854.N1.80903.11</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7854.N1.80903.13.jpg" alt="Bainmarie 7854.N1.80903.13" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Bainmarie 7854.N1.80903.13</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7876.N1.12905.00.jpg" alt="Base Cupboard 7876.N1.12905.00" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Base Cupboard 7876.N1.12905.00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat-section" id="cat-10">
+      <div class="container">
+        <div class="cat-header">
+          <h2 class="cat-title">Open Buffet & Service Units</h2>
+          <div class="subcat-badges"><span class="subcat-badge">Built-in Pool and Surfaces</span><span class="subcat-badge">Display Cabinets</span><span class="subcat-badge">Service Units</span><span class="subcat-badge">Trolleys</span></div>
+        </div>
+        <div class="prod-grid">
+          
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETA.22C12.SS.jpg" alt="Built-In MIni Self Service Cold - 120 Cm" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Built-In MIni Self Service Cold - 120 Cm</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETA.22C09.SS.jpg" alt="Built-In MIni Self Service Cold - 90 Cm" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Built-In MIni Self Service Cold - 90 Cm</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETA.22C06.SS.jpg" alt="Built-In MIni Self Service Cold- 60 Cm" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Built-In MIni Self Service Cold- 60 Cm</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETA.21C10.SS.jpg" alt="Built-In Self Service Cold 100 Cm" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Built-In Self Service Cold 100 Cm</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETA.21C12.SS.jpg" alt="Built-In Self Service Cold 120 Cm" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Built-In Self Service Cold 120 Cm</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETA.21C15.SS.jpg" alt="Built-In Self Service Cold 150 Cm" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Built-In Self Service Cold 150 Cm</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETA.21C18.SS.jpg" alt="Built-In Self Service Cold 180 Cm" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Built-In Self Service Cold 180 Cm</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETA.21C20.SS.jpg" alt="Built-In Self Service Cold 200 Cm" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Built-In Self Service Cold 200 Cm</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETA.11C2G.SS.jpg" alt="Built-in Stainless Pool cold 2" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Built-in Stainless Pool cold 2</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETA.11H4G.SS.jpg" alt="Built-in Stainless Pool hot - 4GN" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Built-in Stainless Pool hot - 4GN</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat-section" id="cat-11">
+      <div class="container">
+        <div class="cat-header">
+          <h2 class="cat-title">Neutral Units</h2>
+          <div class="subcat-badges"><span class="subcat-badge">Display Cabinets</span><span class="subcat-badge">Floor Grids</span><span class="subcat-badge">Food Storage and Transport</span><span class="subcat-badge">Hoods</span><span class="subcat-badge">Shelves and Cabinets</span><span class="subcat-badge">Sink Units and Working Benches</span><span class="subcat-badge">Trolleys</span></div>
+        </div>
+        <div class="prod-grid">
+          
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/8959.0TAA6.00.jpg" alt="Adjustable Dish Cart" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Adjustable Dish Cart</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7959.55659.01.jpg" alt="Basket Stacking Trolley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Basket Stacking Trolley</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETD.11N10.SS.jpg" alt="Curved Glass Display Unit Notr" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Curved Glass Display Unit Notr</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETD.11N12.SS.jpg" alt="Curved Glass Display Unit Notr" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Curved Glass Display Unit Notr</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETD.11N15.SS.jpg" alt="Curved Glass Display Unit Notr" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Curved Glass Display Unit Notr</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETD.11N18.SS.jpg" alt="Curved Glass Display Unit Notr" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Curved Glass Display Unit Notr</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7ETD.11N20.SS.jpg" alt="Curved Glass Display Unit Notr" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Curved Glass Display Unit Notr</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/7959.87579.50.jpg" alt="Dırty Dısh Collect Tray" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Dırty Dısh Collect Tray</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/0754.126E0.27.jpg" alt="Double Bowl Sink" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Double Bowl Sink</p>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">
+              <img src="https://oztiryakiler.com.tr/ax-images/images/0754.127C0.27.jpg" alt="Double Bowl Sink" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=60'">
+            </div>
+            <div class="prod-info">
+              <p class="prod-name">Double Bowl Sink</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</div>
 
 <!-- FOOTER -->
 <footer class="site-footer">
-    <div class="footer-inner container">
-        <div class="footer-col footer-brand">
-            <a href="index.html">
-                <span class="footer-logo-text">Xinweida</span>
-            </a>
-            <div class="footer-socials">
-                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                <a href="https://wa.me/8613305333164" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            </div>
-        </div>
-        <div class="footer-col footer-links">
-            <h4 data-i18n="footer_quick">Quick Links</h4>
-            <ul>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="products.html">Products</a></li>
-                <li><a href="catalogue.html">E-Catalogue</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </div>
-        <div class="footer-col footer-contact">
-            <h4 data-i18n="footer_contact">Contact Us</h4>
-            <p><i class="fa fa-phone"></i> <a href="tel:+8613305333164">+86 133-0533-3164</a></p>
-            <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/8613305333164">WhatsApp</a></p>
-            <p><i class="fa fa-envelope"></i> <a href="mailto:a7786055@outlook.com">a7786055@outlook.com</a></p>
-        </div>
-        <div class="footer-col footer-newsletter">
-            <h4 data-i18n="footer_newsletter">Newsletter Subscription</h4>
-            <form class="newsletter-form" action="#" method="post">
-                <input type="email" data-i18n-placeholder="footer_email_placeholder" placeholder="E-mail" required>
-                <button type="submit"><span data-i18n="footer_subscribe">Subscribe</span></button>
-            </form>
-        </div>
+  <div class="footer-inner container">
+    <div class="footer-col footer-brand">
+      <a href="index.html"><span class="footer-logo-text">Xinweida</span></a>
+      <div class="footer-socials">
+        <a href="https://wa.me/8613305333164" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
     </div>
-    <div class="footer-bottom">
-        <p><span data-i18n="footer_rights">© 2026 Xinweida. All rights reserved.</span></p>
+    <div class="footer-col footer-links">
+      <h4 data-i18n="footer_quick">Quick Links</h4>
+      <ul>
+        <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+        <li><a href="products.html" data-i18n="nav_products">Products</a></li>
+        <li><a href="catalogue.html" data-i18n="nav_catalogue">E-Catalogue</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+      </ul>
     </div>
+    <div class="footer-col footer-contact">
+      <h4 data-i18n="footer_contact">Contact Us</h4>
+      <p><i class="fa fa-phone"></i> <a href="tel:+8613305333164">+86 133-0533-3164</a></p>
+      <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/8613305333164">WhatsApp</a></p>
+      <p><i class="fa fa-envelope"></i> <a href="mailto:a7786055@outlook.com">a7786055@outlook.com</a></p>
+    </div>
+    <div class="footer-col footer-newsletter">
+      <h4 data-i18n="footer_newsletter">Newsletter Subscription</h4>
+      <form class="newsletter-form" action="#" method="post">
+        <input type="email" data-i18n-placeholder="footer_email_placeholder" placeholder="E-mail" required>
+        <button type="submit"><span data-i18n="footer_subscribe">Subscribe</span></button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p><span data-i18n="footer_rights">© 2026 Xinweida. All rights reserved.</span></p>
+  </div>
 </footer>
 
 <div class="mobile-nav-overlay" id="mobileNav">
-    <button class="mobile-close-btn" id="mobileClose"><i class="fa fa-times"></i></button>
-    <nav>
-        <ul>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="products.html">Products</a></li>
-            <li><a href="catalogue.html">E-Catalogue</a></li>
-            
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="#">中文</a></li>
-        </ul>
-    </nav>
+  <button class="mobile-close-btn" id="mobileClose"><i class="fa fa-times"></i></button>
+  <nav>
+    <ul>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="catalogue.html">E-Catalogue</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
 </div>
 
 <script src="main.js"></script>
 <script src="i18n.js"></script>
 <script src="lang-switcher.js"></script>
+<script>
+  // Sidebar active highlight on scroll
+  const sections = document.querySelectorAll('.cat-section');
+  const links = document.querySelectorAll('.sidebar-link');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const id = entry.target.id;
+        const active = document.querySelector('.sidebar-link[href="#' + id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-100px 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // Smooth scroll
+  links.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Search filter
+  document.getElementById('productSearch').addEventListener('input', function() {
+    const q = this.value.toLowerCase();
+    document.querySelectorAll('.prod-card').forEach(card => {
+      const name = card.querySelector('.prod-name').textContent.toLowerCase();
+      card.style.display = name.includes(q) ? '' : 'none';
+    });
+    // Show/hide section based on visible cards
+    document.querySelectorAll('.cat-section').forEach(sec => {
+      const visible = sec.querySelectorAll('.prod-card:not([style*="none"])').length;
+      sec.style.display = visible > 0 ? '' : 'none';
+    });
+  });
+</script>
 </body>
 </html>
-
-
-
